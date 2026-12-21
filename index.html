@@ -170,6 +170,9 @@
       .tl__title { font-weight: 600; font-size: 17px; }
       .tl__meta { color: var(--muted); font-size: 14px; margin-top: 2px; }
       .tl__text { color: var(--muted); margin-top: 6px; }
+      .tl .x-tl__list { list-style: disc; margin: 10px 0 0; padding-left: 20px; color: var(--muted); display: grid; gap: 8px; }
+      .tl .x-tl__list li { padding: 0; line-height: 1.55; }
+      .tl .x-tl__list li::before { content: none; }
       .ph-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border: 1px dashed var(--line-2); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); vertical-align: 2px; }
 
       /* contact */
@@ -472,10 +475,30 @@
           }
         ],
         timeline: [
-          { group: "Work Experience", items: [{ title: "Role title — Company", meta: "Dates", text: "One-line impact (add yours).", placeholder: true }] },
-          { group: "Internships", items: [{ title: "Intern role — Company", meta: "Dates", text: "One-line impact (add yours).", placeholder: true }] },
-          { group: "Education", items: [{ title: "Degree — Institution", meta: "Dates", text: "Focus or honours (add yours).", placeholder: true }] },
-          { group: "Certifications", items: [{ title: "Certification — Issuer", meta: "Year", text: "Add yours.", placeholder: true }] },
+          { group: "Work Experience", items: [
+            { title: "AI Engineer — Amazon Ads", meta: "CA, USA · Jul 2024 – Present", bullets: [
+              "Built agentic AI and RAG workflows using Amazon Bedrock, LangGraph, LangChain, LlamaIndex, and OpenSearch, supporting grounded reasoning and tool calling; related targeting capabilities delivered 18% lower CPM and 16% lower CPA.",
+              "Engineered scalable AI services using Python, PyTorch, Bedrock, FastAPI, Docker, and Kubernetes, supporting automated campaign optimization; Performance+ reduced campaign setup from 70 steps to as few as 4 clicks.",
+              "Developed GenAI analytics workflows using LLMs, RAG, SQL, Amazon Marketing Cloud, and MCP, translating natural-language requirements into analytical queries and reducing query development from hours to minutes.",
+              "Built multimodal GenAI pipelines using PyTorch, CLIP, Stable Diffusion, DALL-E, and AWS services, supporting AI-generated advertising creatives associated with 10.3% higher ROAS.",
+              "Strengthened production LLMOps using MLflow, Kubeflow, OpenTelemetry, CloudWatch, Jenkins, and Terraform, automating evaluation, monitoring, CI/CD, model versioning, governance, and rollback."
+            ] },
+            { title: "ML Engineer — Virtusa", meta: "India · Feb 2022 – Dec 2023", bullets: [
+              "Built predictive ML solutions that improved operational efficiency by 30% and developed time-series forecasting models that increased prediction accuracy by 25%.",
+              "Automated large-scale batch and streaming data pipelines, reducing data-processing time by 40% and improving the availability of data for downstream analytics and machine-learning applications.",
+              "Designed and optimized analytical data models that reduced data-retrieval time by 50%, improving access to information used by reporting and ML workloads.",
+              "Developed NLP, semantic-search, and recommendation solutions that improved how large volumes of customer and text data were processed, analyzed, and retrieved for downstream applications."
+            ] }
+          ] },
+          { group: "Education", items: [
+            { title: "Master's in Computer Science — University of Colorado, Colorado Springs", meta: "Dec 2025" },
+            { title: "Bachelor of Technology in Telecommunications — National Institute of Technology, Warangal", meta: "May 2023" }
+          ] },
+          { group: "Certifications", items: [
+            { title: "Google Cloud: Professional Machine Learning Engineer" },
+            { title: "Azure AI Apps and Agents Developer Associate" },
+            { title: "Introduction to Software Testing — University of Minnesota" }
+          ] },
           { group: "Achievements", items: [{ title: "Published 4 open-source generative AI projects", meta: "2026", text: "" }] }
         ],
         year: 2026
@@ -603,11 +626,12 @@
         /* experience */
         $("#experience").innerHTML =
           '<div class="wrap"><div class="xp__head reveal"><span class="line"></span><h2 class="h-l" id="xp-h">Experience &amp; education.</h2>' +
-          '<p class="lead">Roles, study and milestones. Entries marked “Placeholder” are still to be filled in.</p></div><div>' +
+          '<p class="lead">Roles, study and certifications.</p></div><div>' +
           C.timeline.map(function (g) {
             return '<div class="tl-group reveal"><h3>' + g.group + '</h3><ol class="tl">' + g.items.map(function (it) {
-              return '<li class="' + (it.placeholder ? "is-ph" : "") + '"><p class="tl__title">' + it.title + (it.placeholder ? '<span class="ph-tag">Placeholder</span>' : "") + "</p>" +
-                (it.meta ? '<p class="tl__meta">' + it.meta + "</p>" : "") + (it.text ? '<p class="tl__text">' + it.text + "</p>" : "") + "</li>";
+              return '<li><p class="tl__title">' + it.title + "</p>" +
+                (it.meta ? '<p class="tl__meta">' + it.meta + "</p>" : "") + (it.text ? '<p class="tl__text">' + it.text + "</p>" : "") +
+                (it.bullets ? '<ul class="x-tl__list">' + it.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" : "") + "</li>";
             }).join("") + "</ol></div>";
           }).join("") + "</div></div>";
 
