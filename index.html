@@ -64,6 +64,7 @@
       .circle.up:hover svg { transform: translateY(-4px); }
       .more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 15px; }
       .more svg { color: var(--blue); }
+      .x-contact-lines { display: flex; flex-wrap: wrap; column-gap: 32px; }
       .socials { display: flex; gap: 10px; flex-wrap: wrap; }
       .social { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); color: var(--text); transition: background 0.25s var(--ease), border-color 0.25s var(--ease), transform 0.25s var(--ease); }
       .social:hover { background: var(--blue); border-color: var(--blue); transform: translateY(-2px); }
@@ -278,7 +279,7 @@
 
     <header class="nav" id="nav">
       <div class="wrap">
-        <a class="logo" href="#home" aria-label="Guna Raj, home"><b aria-hidden="true">&lt;/&gt;</b><span data-c="name">Guna Raj</span></a>
+        <a class="logo" href="#home" aria-label="Guna Raj, home"><b aria-hidden="true">GR</b><span data-c="name">Guna Raj</span></a>
         <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         <ul class="nav__links" id="nav-links"></ul>
       </div>
@@ -321,8 +322,9 @@
         title: "AI / ML Engineer",
         intro: "I build generative AI systems that cite their sources, check their own work, and know when to abstain — from RAG and LLM extraction to retrieval evaluation and cost-aware model routing.",
         portrait: "", // set to "portrait.png" once the file is added; empty shows the placeholder
-        resume: "resume.pdf",
-        email: "you@example.com",
+        email: "gunarajnedunuru2002@gmail.com",
+        phone: "+1 (719) 459-1230",
+        phoneHref: "tel:+17194591230",
         formspreeEndpoint: "", // e.g. "https://formspree.io/f/xxxxxxx"; empty = open a mailto: draft
         links: {
           github: "https://github.com/GunaRaj23",
@@ -492,6 +494,7 @@
           linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3v-11zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.67 4.8 6.13v5.43h-4v-4.81c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.89h-4v-11z"/></svg>',
           instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
           mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+          phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg>',
           right: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
           left: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
           down: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
@@ -511,7 +514,8 @@
           { key: "github", label: "GitHub", href: C.links.github },
           { key: "linkedin", label: "LinkedIn", href: C.links.linkedin },
           { key: "instagram", label: "Instagram", href: C.links.instagram },
-          { key: "mail", label: "Email", href: mailto }
+          { key: "mail", label: "Email", href: mailto },
+          { key: "phone", label: "Phone", href: C.phoneHref }
         ];
         var socials = function () {
           return '<div class="socials" role="group" aria-label="Social profiles">' + socialList.map(function (s) {
@@ -540,7 +544,7 @@
         /* nav */
         $("#nav-links").innerHTML = navItems.map(function (n) {
           return '<li><a href="#' + n[0] + '" data-sec="' + n[0] + '">' + n[1] + "</a></li>";
-        }).join("") + '<li><a class="btn-outline" href="' + C.resume + '" download>Download Résumé</a></li>';
+        }).join("");
         $$("[data-c=name]").forEach(function (el) { el.textContent = C.name; });
 
         /* hero */
@@ -611,7 +615,7 @@
         $("#contact").innerHTML =
           '<div class="wrap"><div class="reveal"><span class="line"></span><h2 class="h-xl" id="contact-h">Let’s work together.</h2>' +
           '<p class="lead">Open to AI Engineer and ML Engineer roles and collaborations. Drop me a note.</p>' +
-          '<a class="contact__mail" href="' + mailto + '">' + C.email + "</a>" + socials() + "</div>" +
+          '<div class="x-contact-lines"><a class="contact__mail" href="' + mailto + '">' + C.email + '</a><a class="contact__mail" href="' + C.phoneHref + '" aria-label="Phone ' + C.phone + '">' + C.phone + "</a></div>" + socials() + "</div>" +
           '<form class="form reveal" novalidate aria-label="Contact form">' +
           '<div class="row2"><div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /><p class="err">Please add your name.</p></div>' +
           '<div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /><p class="err">Please enter a valid email.</p></div></div>' +
@@ -621,7 +625,7 @@
 
         /* footer */
         $("#foot").innerHTML =
-          '<div class="wrap"><a class="logo" href="#home"><b aria-hidden="true">&lt;/&gt;</b>' + C.name + "</a>" +
+          '<div class="wrap"><a class="logo" href="#home"><b aria-hidden="true">GR</b>' + C.name + "</a>" +
           '<ul class="foot__links">' + navItems.map(function (n) { return '<li><a href="#' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul>" + socials() +
           '<div class="foot__bottom"><p>© ' + C.year + " " + C.name + '. All rights reserved.</p><a class="circle up" href="#home" aria-label="Back to top">' + I.up + "</a></div></div>";
 
